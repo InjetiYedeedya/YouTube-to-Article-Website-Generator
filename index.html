@@ -1,0 +1,107 @@
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+**Introduction to Random Forest Classifier**
+==============================================
+
+### Overview of Random Forest Classifier
+
+The Random Forest Classifier is an ensemble of decision trees, making it a powerful tool for classification tasks. It can handle both categorical and numerical data and can easily manage large datasets. In this article, we will explore the world of classification using the Random Forest Classifier.
+
+### Data Preparation
+
+Before diving into the Random Forest Classifier, let's examine the data we will be using. The dataset consists of 258 entries with two labels, and the data is balanced. We will start by loading the necessary libraries, including pandas, numpy, and matplotlib.
+
+```python
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+```
+
+Next, we will split our data into input and output, and then convert the categorical output into numerical form using the get_dummies method.
+
+```python
+# Split data into input and output
+X = df[['repetition', 'study_time']]
+y = df['knowledge_level']
+
+# Convert categorical output into numerical form
+y = pd.get_dummies(y)
+```
+
+### Data Split and Scaling
+
+Now that our data is prepared, we will split it into training and testing sets using the train_test_split function.
+
+```python
+# Split data into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+```
+
+We will also scale our data using the StandardScaler to ensure that all parameters have similar data distributions.
+
+```python
+# Scale data
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+```
+
+### Training the Model
+
+With our data split and scaled, we can train our Random Forest Classifier model.
+
+```python
+# Initialize Random Forest Classifier
+rf = RandomForestClassifier(n_estimators=1000, criterion='entropy', random_state=0)
+
+# Train the model
+rf.fit(X_train, y_train)
+```
+
+### Making Predictions and Evaluating the Model
+
+Once our model is trained, we can make predictions on the test data and evaluate the model's performance using the confusion matrix.
+
+```python
+# Make predictions
+y_pred = rf.predict(X_test)
+
+# Evaluate the model
+from sklearn.metrics import confusion_matrix
+cm = confusion_matrix(y_test, y_pred)
+print(cm)
+```
+
+### Visualizing the Results
+
+Finally, we can visualize the results to see how well our model has performed.
+
+```python
+# Visualize the results
+plt.scatter(X_test[:, 0], X_test[:, 1], c=y_pred)
+plt.xlabel('Repetition')
+plt.ylabel('Study Time')
+plt.title('Random Forest Classification')
+plt.show()
+```
+
+## Conclusion and Final Thoughts
+
+In this article, we have explored the Random Forest Classifier and its application in classification tasks. We have prepared our data, split it into training and testing sets, scaled it, trained the model, made predictions, and evaluated the model's performance. We have also visualized the results to see how well our model has performed. The Random Forest Classifier is a powerful tool for classification tasks and can handle large datasets with ease.
+
+### Future Applications and Exploration
+
+We have seen the performance of the Random Forest Classifier over different datasets, and we have gained insight into how to use it effectively. As we move forward, we can continue to explore the capabilities of the Random Forest Classifier and its applications in various fields. With practice and experience, we can become proficient in using this powerful tool to drive business decisions and solve complex problems.
+
+### Final Remarks
+
+This concludes our discussion on the Random Forest Classifier. We hope you have gained valuable knowledge and insights from this article. We wish you the best of luck in your future endeavors and look forward to exploring more topics in the world of machine learning. Thank you for following along, and we will meet again in the next coming lectures.
+<script src="script.js"></script>
+</body>
+</html>
